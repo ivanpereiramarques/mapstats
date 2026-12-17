@@ -1,14 +1,22 @@
 # MapStats 0.6.1
 
+[English guide](README.md) · [Página do projeto e vídeo](https://ivanpereiramarques.github.io/#mapstats)
+
 Complemento do QGIS para comparar distribuições por área e delimitar manchas semelhantes. O cálculo usa as camadas já carregadas no projeto. Para desenhar polígonos, recomendamos também o Geo Magic Wand. Os dois complementos funcionam de forma independente. A execução não modifica os dados de entrada.
 
 O MapStats inicia em inglês. Para usar português, escolha **Project → Language → Português (Brasil)** no rodapé do painel e reinicie o QGIS. A preferência vale apenas para o plugin neste perfil. Para voltar, escolha **Projeto → Idioma → English** e reinicie.
 
 O MapStats mantém as configurações e os identificadores usados pelo GeoZonal. Os nomes de camadas, campos e entradas salvas são preservados. Relatórios guardados mantêm os textos e imagens originais. Para gerar uma nova versão em outro idioma, restaure o registro e exporte o relatório atual. Abra projetos antigos com a mesma versão principal do QGIS usada para salvá-los ou com uma versão mais recente.
 
+## Instalação
+
+O MapStats está no [repositório oficial de complementos do QGIS](https://plugins.qgis.org/plugins/geo_zonal/). No QGIS 3.44 ou 4.x, abra **Complementos → Gerenciar e instalar complementos**. Na aba **Todos**, procure **MapStats** e clique em **Instalar complemento**.
+
+Para instalar manualmente, baixe [MapStats-0.6.1.zip](https://github.com/ivanpereiramarques/mapstats/releases/download/v0.6.1/MapStats-0.6.1.zip). No gerenciador de complementos, escolha **Instalar a partir do ZIP** e selecione o arquivo sem descompactá-lo.
+
 ## Começar
 
-1. No QGIS, abra **Complementos → Gerenciar e instalar complementos → Instalar a partir do ZIP**. Selecione o ZIP original. Abra o painel MapStats pelo menu de complementos ou pelo ícone dos três boxplots.
+1. Abra o MapStats pelo menu **Complementos** ou pelo ícone dos três boxplots.
 2. Na aba **Dados**, escolha uma camada de polígonos e marque **Só selecionados** se quiser restringir a análise. Para uma medição rápida, use **Desenhar área**.
 3. **Por polígono** produz uma linha por feição e acrescenta o FID ao rótulo. **Por unidade geológica** une as geometrias de cada valor do campo escolhido antes de amostrar. O agrupamento exige valores preenchidos. Corrija geometrias inválidas antes de calcular.
 4. Marque uma ou várias bandas raster ou campos numéricos de camadas de pontos. **Seleção rápida → Gamaespectrometria** sugere canais pelo nome. Confira a seleção, especialmente em rasters multibanda. Ao lado de um campo ou banda, edite a unidade com duplo clique. O rótulo não converte valores. O filtro de texto não desmarca itens ocultos.

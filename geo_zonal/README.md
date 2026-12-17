@@ -2,13 +2,15 @@
 
 **Zonal statistics, boxplots and exploratory data analysis for QGIS**
 
-[Guia em português](README.pt-BR.md)
+[Guia em português](README.pt-BR.md) · [Project page and video](https://ivanpereiramarques.github.io/#mapstats)
 
 Start with a polygon, a map unit or a temporary sketch. Compare measured values across areas, inspect individual readings on the map and check whether differences occur throughout an area or along part of a boundary. MapStats reads layers in the current project. Source geometries and field values stay unchanged.
 
 ## Install and choose a language
 
-In QGIS, open **Plugins → Manage and Install Plugins → Install from ZIP**. Choose the installer named **MapStats-0.6.1.zip**. Open MapStats from Plugins or the three-boxplot toolbar icon.
+Install MapStats from the [official QGIS Plugin Repository](https://plugins.qgis.org/plugins/geo_zonal/). In QGIS 3.44 or 4.x, open **Plugins → Manage and Install Plugins**. Under **All**, search for **MapStats** and click **Install Plugin**. Open the panel from the Plugins menu or the three-boxplot toolbar icon.
+
+For manual installation, download [MapStats-0.6.1.zip](https://github.com/ivanpereiramarques/mapstats/releases/download/v0.6.1/MapStats-0.6.1.zip) and select **Install from ZIP** in the plugin manager. Choose the ZIP file without extracting it.
 
 The plugin starts in English. To switch to Brazilian Portuguese, use **Project → Language → Português (Brasil)** in the panel and restart QGIS. To switch back, use **Projeto → Idioma → English**. This preference belongs to the plugin in the current profile. QGIS menus, system file dialogs, layer names, field values and saved entry names keep their own language.
 
