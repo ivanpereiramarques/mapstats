@@ -7,6 +7,8 @@ authors:
     given-names: "Ivan"
     orcid: "https://orcid.org/0000-0001-7817-3831"
 version: "0.6.0"
+date-released: 2026-12-17
+repository-code: "https://github.com/ivanpereiramarques/mapstats"
 license: GPL-3.0-only
 abstract: >-
   MapStats is a QGIS plugin for exploring the distribution of raster and
