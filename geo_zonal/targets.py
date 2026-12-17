@@ -3,7 +3,7 @@ from .i18n import translate as _t
 import math
 import numpy as np
 from osgeo import gdal, ogr
-from qgis.core import (QgsField, QgsFeature, QgsGeometry, QgsVectorLayer, QgsWkbTypes,
+from qgis.core import (Qgis, QgsField, QgsFeature, QgsGeometry, QgsVectorLayer, QgsWkbTypes,
                        QgsFillSymbol)
 from qgis.PyQt.QtCore import QMetaType
 from .stats import match
@@ -71,13 +71,7 @@ def polygonize(b,total,g,crs,label,min_size,desc,omit,view,context):
     out.setCrs(crs)
     provider = out.dataProvider()
     types = QMetaType.Type
-    def field(name,t):
-        try:
-            return QgsField(name,t)
-        except TypeError:
-            from qgis.PyQt.QtCore import QVariant
-            return QgsField(name,QVariant.Type(t))
-    provider.addAttributes([field(k,t) for k,t in (
+    provider.addAttributes([QgsField(k,t) for k,t in (
         ("alvo",types.Int),("referencia",types.QString),("celulas",types.LongLong),
         ("criterios",types.QString),("min_cel",types.Int),("sem_ref",types.Int),
         ("escopo",types.QString),("origem",types.QString))])
@@ -98,8 +92,8 @@ def polygonize(b,total,g,crs,label,min_size,desc,omit,view,context):
         geom.fromWkb(bytes(polygon.ExportToWkb()))
         if not geom.isGeosValid():
             geom = geom.makeValid()
-            if QgsWkbTypes.geometryType(geom.wkbType()) != QgsWkbTypes.PolygonGeometry:
-                geom.convertGeometryCollectionToSubclass(QgsWkbTypes.PolygonGeometry)
+            if QgsWkbTypes.geometryType(geom.wkbType()) != Qgis.GeometryType.Polygon:
+                geom.convertGeometryCollectionToSubclass(Qgis.GeometryType.Polygon)
         geom.convertToMultiType()
         if geom.isEmpty() or not geom.isGeosValid():
             raise ValueError(_t("A patch produced invalid geometry. Reduce the extent."))

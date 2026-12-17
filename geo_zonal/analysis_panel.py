@@ -10,7 +10,7 @@ from qgis.PyQt.QtWidgets import (QDialog,QDialogButtonBox,QScrollArea,QLabel,QCo
     QVBoxLayout,QListWidget,QListWidgetItem,QTabWidget,QSpinBox,QDoubleSpinBox,QFileDialog,
     QSizePolicy,QHeaderView)
 from qgis.PyQt.QtGui import QColor
-from qgis.core import QgsGeometry,QgsPointXY,QgsWkbTypes
+from qgis.core import Qgis,QgsGeometry,QgsPointXY
 from qgis.gui import QgsRubberBand
 from .widgets import button,row,table,cell,CHECK,OFF,ROLE
 from .export import csv_value
@@ -563,7 +563,7 @@ class AnalysisPanel(Advanced):
                 for x,y in xy[(-offset)%every::every]:
                     points.append(tr.transform(float(x),float(y)))
                 offset+=len(xy)
-            self.highlight=QgsRubberBand(canvas,QgsWkbTypes.PointGeometry)
+            self.highlight=QgsRubberBand(canvas,Qgis.GeometryType.Point)
             self.highlight.setColor(QColor("#e44919"))
             self.highlight.setWidth(2)
             self.highlight.setIconSize(7)

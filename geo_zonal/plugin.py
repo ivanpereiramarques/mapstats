@@ -10,7 +10,7 @@ from qgis.PyQt.QtGui import QIcon, QColor
 from qgis.PyQt.QtWidgets import (QDockWidget, QWidget, QVBoxLayout, QHBoxLayout, QComboBox, QCheckBox, QTreeWidget,
     QTreeWidgetItem, QLineEdit, QLabel, QTabWidget, QScrollArea, QTableView, QSpinBox,
     QFileDialog, QMessageBox, QSizePolicy, QStyledItemDelegate, QToolBar, QFrame)
-from qgis.core import (Qgis, QgsProject, QgsRasterLayer, QgsVectorLayer, QgsWkbTypes,
+from qgis.core import (Qgis, QgsProject, QgsRasterLayer, QgsVectorLayer,
     QgsCoordinateTransform, QgsPointXY, QgsMessageLog)
 from qgis.gui import QgsVertexMarker
 from .spatial import analyze, number, TYPES
@@ -404,7 +404,7 @@ For permanent polygons, you can also use the separate Geo Magic Wand plugin.""")
             for layer in layers:
                 if layer is None or not layer.isValid():
                     continue
-                if isinstance(layer,QgsVectorLayer) and layer.geometryType()==QgsWkbTypes.PolygonGeometry:
+                if isinstance(layer,QgsVectorLayer) and layer.geometryType()==Qgis.GeometryType.Polygon:
                     self.poly.addItem(layer.name(),layer.id())
                     continue
                 raster=isinstance(layer,QgsRasterLayer)
@@ -412,7 +412,7 @@ For permanent polygons, you can also use the separate Geo Magic Wand plugin.""")
                     provider=layer.dataProvider()
                     items=[(b,layer.bandName(b) or _t("Band {0}").format(b)) for b in range(1,layer.bandCount()+1)
                            if number(provider.dataType(b)) in TYPES]
-                elif isinstance(layer,QgsVectorLayer) and layer.geometryType()==QgsWkbTypes.PointGeometry:
+                elif isinstance(layer,QgsVectorLayer) and layer.geometryType()==Qgis.GeometryType.Point:
                     items=[(f.name(),f.name()) for f in layer.fields() if f.isNumeric()]
                 else:
                     continue
@@ -778,7 +778,7 @@ For permanent polygons, you can also use the separate Geo Magic Wand plugin.""")
             self.unmark()
             canvas.setCenter(pt)
             self.marker=QgsVertexMarker(canvas)
-            self.marker.setIconType(QgsVertexMarker.ICON_CROSS)
+            self.marker.setIconType(QgsVertexMarker.IconType.ICON_CROSS)
             self.marker.setIconSize(27)
             self.marker.setPenWidth(4)
             self.marker.setColor(QColor("#fa2c51"))
@@ -799,7 +799,8 @@ For permanent polygons, you can also use the separate Geo Magic Wand plugin.""")
         ext="csv" if kind in ("summary","raw") else "xlsx" if kind=="tables" else kind
         base="MapStats_"+kind
         if single:
-            clean=lambda t:re.sub(r'[^\w.-]+',"_",t).strip("_.")[:58]
+            def clean(t):
+                return re.sub(r'[^\w.-]+', "_", t).strip("_.")[:58]
             base="MapStats_"+clean(self.style_spec.label(self.current))+"_"+clean(self.current.zone)
         filename,_=QFileDialog.getSaveFileName(self,_t("Export"),base+"."+ext,f"{ext.upper()} (*.{ext})")
         if not filename:

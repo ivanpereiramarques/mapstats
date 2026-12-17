@@ -1,4 +1,4 @@
-# Building and testing MapStats 0.6.0
+# Building and testing MapStats 0.6.1
 
 This tree contains the full Python source. The folder name geo_zonal and the existing project and settings keys deliberately stay stable across upgrades. The visible plugin name is MapStats. The QGIS installer contains one top-level directory. The source archive additionally includes tests, documentation and the build scripts.
 
@@ -18,7 +18,7 @@ $env:MAPSTATS_LANGUAGE = 'pt_BR'
 & $pythonQgis test_geozonal.py
 Remove-Item Env:\MAPSTATS_LANGUAGE
 & $pythonQgis example.py release
-& $pythonQgis test_project.py release\MapStats_Example_0.6.0.qgz
+& $pythonQgis test_project.py release\MapStats_Example_0.6.1.qgz
 & $pythonQgis package.py
 ```
 
@@ -26,7 +26,7 @@ Remove-Item Env:\MAPSTATS_LANGUAGE
 - **test_geozonal.py** checks panel placement in a simulated main window with a real QGIS map canvas, input calculations, point and raster searches, formulas, all 16 analyses, contact segments, reviews and exports. Set GEO_CHECK to an existing directory to capture test screenshots.
 - **example.py** writes a portable English QGZ and a standalone HTML report with seven synthetic analyses. Use QGIS 3.44 to generate the example for both major versions. QGIS 3 can read the layers of a QGIS 4 project while missing its saved project properties.
 - **test_project.py** takes the path of a synthetic example, reopens all seven analyses and checks the file hash. It also accepts the older 0.5.2 sample when run on QGIS 4.
-- **package.py** checks translations, format placeholders, metadata, license, archive layout and file integrity. Its default destination is release/. Running it again replaces the output files with matching names. The installer is MapStats-0.6.0.zip.
+- **package.py** checks translations, format placeholders, metadata, license, archive layout and file integrity. Its default destination is release/. Running it again replaces the output files with matching names. The installer is MapStats-0.6.1.zip.
 
 The tests use the real PyQGIS libraries. They do not replace an interactive test of the installed plugin in the target desktop and operating system.
 

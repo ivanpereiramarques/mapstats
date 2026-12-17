@@ -2,13 +2,13 @@
 from .i18n import translate as _t
 from qgis.PyQt.QtCore import Qt
 from qgis.PyQt.QtGui import QColor
-from qgis.core import QgsGeometry,QgsPointXY,QgsWkbTypes,QgsFeature,QgsVectorLayer
+from qgis.core import Qgis,QgsGeometry,QgsPointXY,QgsFeature,QgsVectorLayer
 from qgis.gui import QgsMapTool,QgsRubberBand
 
 QUICK="__geozonal_sketch__"
 
 def band(canvas):
-    item=QgsRubberBand(canvas,QgsWkbTypes.PolygonGeometry)
+    item=QgsRubberBand(canvas,Qgis.GeometryType.Polygon)
     item.setFillColor(QColor(255,172,21,28))
     item.setStrokeColor(QColor("#e6860d"))
     item.setWidth(2)
@@ -32,7 +32,7 @@ class Sketch(QgsMapTool):
         self.points=[]
         if self.preview is None:
             self.preview=band(self.canvas())
-        self.preview.reset(QgsWkbTypes.PolygonGeometry)
+        self.preview.reset(Qgis.GeometryType.Polygon)
         self.owner.status(_t("Click to add vertices. Right-click to finish and calculate. Backspace undoes a vertex. Esc cancels."))
 
     def deactivate(self):
@@ -55,7 +55,7 @@ class Sketch(QgsMapTool):
             self.canvas().unsetMapTool(self)
 
     def paint(self,extra=None):
-        self.preview.reset(QgsWkbTypes.PolygonGeometry)
+        self.preview.reset(Qgis.GeometryType.Polygon)
         pts=self.points+([extra] if extra is not None else [])
         for i,p in enumerate(pts):
             self.preview.addPoint(p,i==len(pts)-1)

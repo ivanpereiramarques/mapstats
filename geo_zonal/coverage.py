@@ -1,7 +1,7 @@
 """Fraction of matching observations before patch size filtering."""
 from .i18n import translate as _t
 import numpy as np
-from qgis.core import QgsPoint,QgsDistanceArea,QgsProject,QgsUnitTypes
+from qgis.core import Qgis,QgsPoint,QgsDistanceArea,QgsProject
 from .spatial import project,mask,shape_layer
 
 class Coverage:
@@ -16,7 +16,7 @@ class Coverage:
         self.distance=QgsDistanceArea()
         self.distance.setSourceCrs(crs,QgsProject.instance().transformContext())
         self.distance.setEllipsoid('WGS84')
-        self.planar=not crs.isGeographic() and crs.mapUnits()==QgsUnitTypes.DistanceMeters
+        self.planar=not crs.isGeographic() and crs.mapUnits()==Qgis.DistanceUnit.Meters
         for i,k in enumerate([ref,None]+[k for k in shapes if k!=ref]):
             if k is None:
                 self.totals.append(None)

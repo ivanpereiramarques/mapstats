@@ -1,6 +1,6 @@
 [general]
 name=MapStats
-version=0.6.0
+version=0.6.1
 description=Explore zonal statistics and boxplots from raster bands and point attributes. Compare polygons, map clusters and find similar areas.
 description[pt_BR]=Explore estatísticas zonais e boxplots de bandas raster e campos de pontos. Compare polígonos, mapeie grupos e encontre áreas similares.
 about=Calculate distributions by polygon or map unit. Inspect outliers on the map, calculate indices and ratios, compare area profiles and investigate changes along boundaries. Save analyses in the project and export CSV, XLSX, PNG, SVG or HTML. English by default. Choose Brazilian Portuguese under Project > Language and restart QGIS. Requires NumPy and GDAL/OGR. Analyses use Matplotlib and some methods require SciPy. Boundary analysis uses Shapely 2 or later. Excel export uses openpyxl. See the bundled guide for details.
@@ -18,4 +18,5 @@ tags=zonal statistics,boxplots,exploratory data analysis,raster,points,polygons,
 experimental=False
 deprecated=False
 hasProcessingProvider=no
-changelog=0.6.0 - MapStats replaces the GeoZonal display name. English interface, Brazilian Portuguese option, localized figures, reports and exports. Preserves the existing project storage keys and icon.
+changelog=0.6.1 - Handle malformed layout settings, use current QGIS geometry, distance and marker enums, and simplify field creation for Qt 5 and Qt 6.
+    0.6.0 - MapStats replaces the GeoZonal display name. English interface, Brazilian Portuguese option, localized figures, reports and exports. Preserves the existing project storage keys and icon.

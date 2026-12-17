@@ -1,6 +1,6 @@
-# MapStats 0.6.0
+# MapStats 0.6.1
 
-O diretório geo_zonal contém o plugin completo. O manual em inglês fica em geo_zonal/README.md. A versão em português está em geo_zonal/README.pt-BR.md. Instale o arquivo MapStats-0.6.0.zip. Este pacote fonte também inclui os testes e geradores.
+O diretório geo_zonal contém o plugin completo. O manual em inglês fica em geo_zonal/README.md. A versão em português está em geo_zonal/README.pt-BR.md. Instale o arquivo MapStats-0.6.1.zip. Este pacote fonte também inclui os testes e geradores.
 
 ## Verificação local
 

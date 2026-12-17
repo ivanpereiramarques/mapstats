@@ -125,7 +125,7 @@ def render(reports):
     pieces=[_t("<!doctype html><html lang=\"en\"><meta charset=\"utf-8\">"),
         """<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'">""",
         _t("<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>MapStats · Report</title>"),
-        '<style>'+STYLE+_t("</style><main><header><small>MAPSTATS  /  0.6.0</small><h1>Spatial analysis report</h1>"),
+        '<style>'+STYLE+_t("</style><main><header><small>MAPSTATS  /  0.6.1</small><h1>Spatial analysis report</h1>"),
         _t("<span>Generated on ")+datetime.now().strftime(_t("%Y-%m-%d at %H:%M"))+'</span></header>']
     for i,(name,r) in enumerate(reports,1):
         pieces.extend([f"<section><small>{i:02d} &nbsp; {text(name)} &nbsp; · &nbsp; {text(r['date'])}</small>",

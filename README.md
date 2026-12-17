@@ -8,7 +8,7 @@ Compare raster bands and point attributes inside polygons. Click an outlier to l
 
 [English guide](geo_zonal/README.md) · [Guia em português](geo_zonal/README.pt-BR.md) · [Development and tests](DEVELOPMENT.md) · [Changes](CHANGELOG.md)
 
-[**Download MapStats 0.6.0 for QGIS**](https://github.com/ivanpereiramarques/mapstats/releases/download/v0.6.0/MapStats-0.6.0.zip) · [Release notes](https://github.com/ivanpereiramarques/mapstats/releases/tag/v0.6.0)
+[**Download MapStats 0.6.1 for QGIS**](https://github.com/ivanpereiramarques/mapstats/releases/download/v0.6.1/MapStats-0.6.1.zip) · [Release notes](https://github.com/ivanpereiramarques/mapstats/releases/tag/v0.6.1)
 
 ## Watch MapStats in QGIS
 
@@ -25,7 +25,7 @@ Explore four raster bands across geologic units near Castro, Brazil. Locate an o
 3. Click **Calculate statistics**. Open **Statistics and boxplots** and click a reading to see its location.
 4. In **Analyses**, choose **Heterogeneity** and click **Run**. Double-click an area in the table to investigate possible groups with the same channels.
 
-Download the [example project](https://github.com/ivanpereiramarques/mapstats/releases/download/v0.6.0/MapStats_Example_0.6.0.qgz) and the [standalone report](https://github.com/ivanpereiramarques/mapstats/releases/download/v0.6.0/MapStats_Report_0.6.0.html). The project contains 3,000 synthetic readings, three units and seven saved analyses. The [guide](geo_zonal/README.md) explains how to reproduce it. The Castro data shown in the video are separate from this example.
+Download the [example project](https://github.com/ivanpereiramarques/mapstats/releases/download/v0.6.1/MapStats_Example_0.6.1.qgz) and the [standalone report](https://github.com/ivanpereiramarques/mapstats/releases/download/v0.6.1/MapStats_Report_0.6.1.html). The project contains 3,000 synthetic readings, three units and seven saved analyses. The [guide](geo_zonal/README.md) explains how to reproduce it. The Castro data shown in the video are separate from this example.
 
 ## Requirements
 
@@ -35,8 +35,6 @@ English is the default. To switch, open **Project → Language → Português (B
 
 ## Cite and reuse
 
-Pereira Marques, I. (2026). *MapStats* (Version v0.6.0) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25317503](https://doi.org/10.5281/zenodo.25317503)
-
-Use the version DOI above to cite this release. To refer to the project across all versions, use [10.5281/zenodo.25317502](https://doi.org/10.5281/zenodo.25317502). Citation metadata is available in [CITATION.cff](CITATION.cff).
+Use the [MapStats project DOI](https://doi.org/10.5281/zenodo.25317502) to cite the software across versions. See [CITATION.cff](CITATION.cff) for the current version and [Zenodo](https://doi.org/10.5281/zenodo.25317503) for version 0.6.0.
 
 Copyright © 2026 Ivan Pereira Marques. Licensed under the GNU General Public License, version 3 only ([GPL-3.0-only](LICENSE)).

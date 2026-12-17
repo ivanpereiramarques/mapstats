@@ -6,8 +6,8 @@ from collections import defaultdict
 import numpy as np
 from qgis.PyQt.QtCore import QMetaType
 from qgis.core import (QgsPoint,QgsPointXY,QgsGeometry,QgsFeature,QgsField,QgsVectorLayer,
-    QgsRasterLayer,QgsMarkerSymbol,QgsFillSymbol,QgsCoordinateReferenceSystem,QgsWkbTypes,
-    QgsUnitTypes,QgsFeatureRequest,QgsCategorizedSymbolRenderer,QgsRendererCategory,NULL)
+    QgsRasterLayer,QgsMarkerSymbol,QgsFillSymbol,QgsCoordinateReferenceSystem,
+    Qgis,QgsFeatureRequest,QgsCategorizedSymbolRenderer,QgsRendererCategory,NULL)
 from .spatial import project,Grid
 from .formulas import point_value,source_keys
 from .distance import Model,decluster
@@ -27,7 +27,7 @@ def paired(samples):
     return keys,np.asarray([[m[k] for m in maps] for k in keys],float)
 
 def metric_crs(src,ref):
-    if not src.isGeographic() and src.mapUnits()==QgsUnitTypes.DistanceMeters:
+    if not src.isGeographic() and src.mapUnits()==Qgis.DistanceUnit.Meters:
         return src
     ll=transform(src,QgsCoordinateReferenceSystem('EPSG:4326')).transform(ref.boundingBox().center())
     if not -80<=ll.y()<=84:
@@ -63,11 +63,7 @@ def groups(xy,link):
     return list(clusters.values())
 
 def field(name,kind):
-    try:
-        return QgsField(name,kind)
-    except TypeError:
-        from qgis.PyQt.QtCore import QVariant
-        return QgsField(name,QVariant.Type(kind))
+    return QgsField(name,kind)
 
 def interpolate(coords,distances,crs,step,radius,label,ref=None):
     try:

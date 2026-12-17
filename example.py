@@ -91,7 +91,7 @@ def add_examples(units,points,directory):
         print(panel.analysis_result["title"],panel.analysis_result["info"],flush=True)
         records[f"{number:02d} · {title}"]=panel.session_record()
     panel.store_sessions(records)
-    write_report(str(Path(directory)/"MapStats_Report_0.6.0.html"),[(name,state["report"]) for name,state in records.items()])
+    write_report(str(Path(directory)/"MapStats_Report_0.6.1.html"),[(name,state["report"]) for name,state in records.items()])
     release_panel(panel)
 
 def create(directory):
@@ -173,7 +173,7 @@ def create(directory):
     points.renderer().setSymbol(QgsMarkerSymbol.createSimple(dict(name="circle",color="#537380",outline_style="no",size="0.54")))
     p.addMapLayer(points)
     p.viewSettings().setDefaultViewExtent(QgsReferencedRectangle(QgsRectangle(x0-3200,y0-2700,x0+3200,y0+2700),crs))
-    filename=str(Path(directory).absolute()/"MapStats_Example_0.6.0.qgz")
+    filename=str(Path(directory).absolute()/"MapStats_Example_0.6.1.qgz")
     add_examples(units,points,directory)
     assert p.write(filename),p.error()
     units=points=None

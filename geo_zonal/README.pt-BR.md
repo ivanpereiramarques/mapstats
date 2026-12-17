@@ -1,4 +1,4 @@
-# MapStats 0.6.0
+# MapStats 0.6.1
 
 Complemento do QGIS para comparar distribuições por área e delimitar manchas semelhantes. O cálculo usa as camadas já carregadas no projeto. Para desenhar polígonos, recomendamos também o Geo Magic Wand. Os dois complementos funcionam de forma independente. A execução não modifica os dados de entrada.
 
@@ -14,7 +14,7 @@ O MapStats mantém as configurações e os identificadores usados pelo GeoZonal.
 4. Marque uma ou várias bandas raster ou campos numéricos de camadas de pontos. **Seleção rápida → Gamaespectrometria** sugere canais pelo nome. Confira a seleção, especialmente em rasters multibanda. Ao lado de um campo ou banda, edite a unidade com duplo clique. O rótulo não converte valores. O filtro de texto não desmarca itens ocultos.
 5. Clique em **Calcular estatísticas**. Se adicionar outras camadas ao projeto, use **Atualizar camadas**. Depois de editar os dados ou trocar o SRC, recalcule para renovar os resultados.
 
-## Investigar fácies no projeto MapStats_Example_0.6.0.qgz
+## Investigar fácies no projeto MapStats_Example_0.6.1.qgz
 
 Para começar sem configurar as entradas, abra o arquivo de exemplo, abra o MapStats e escolha **Projeto… → Restaurar do projeto…**. Há sete análises prontas. A primeira coloca o granito no topo da tabela de heterogeneidade. A segunda colore as duas nuvens. Em **Criar grupos**, confira a distribuição dos pontos no mapa. O relatório HTML de exemplo reúne as sete análises e abre sem QGIS.
 
@@ -203,7 +203,7 @@ A distância **d** é a raiz da média das diferenças padronizadas ao quadrado.
 
 ## Ambiente
 
-A versão 0.6.0 foi testada em Windows com dados sintéticos no PyQGIS 4.2.1 (Qt 6) e 3.44.2 (Qt 5). A compatibilidade declarada começa no QGIS 3.44. Usa NumPy e GDAL/OGR do QGIS. O XLSX requer openpyxl. A aba Análises usa Matplotlib. A KDE, as comparações de perfis, a correlação, a sensibilidade, a heterogeneidade e a interpolação IDW usam SciPy. O ajuste das populações usa NumPy e dispensa scikit-learn. Contatos usa Shapely 2. A disponibilidade dessas bibliotecas depende da instalação do QGIS.
+A versão 0.6.1 foi testada em Windows com dados sintéticos no PyQGIS 4.2.1 (Qt 6) e 3.44.2 (Qt 5). A compatibilidade declarada começa no QGIS 3.44. Usa NumPy e GDAL/OGR do QGIS. O XLSX requer openpyxl. A aba Análises usa Matplotlib. A KDE, as comparações de perfis, a correlação, a sensibilidade, a heterogeneidade e a interpolação IDW usam SciPy. O ajuste das populações usa NumPy e dispensa scikit-learn. Contatos usa Shapely 2. A disponibilidade dessas bibliotecas depende da instalação do QGIS.
 
 ## Autoria e licença
 

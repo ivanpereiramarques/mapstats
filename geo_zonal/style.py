@@ -45,14 +45,27 @@ def legend_colors(layer,field,grouped,selected):
         renderer.stopRender(ctx)
     return colors
 
+def _saved_appearance():
+    """Read the optional layout, falling back to defaults for malformed settings."""
+    raw = QSettings().value(STYLE_KEY, "{}")
+    try:
+        config = json.loads(raw)
+    except (TypeError, ValueError, RecursionError):
+        return {}
+    if not isinstance(config, dict) or not isinstance(config.get("opt", {}), dict):
+        return {}
+    items = config.get("items", {})
+    order = config.get("order", [])
+    if not isinstance(items, dict) or not all(isinstance(v, dict) for v in items.values()):
+        return {}
+    if not isinstance(order, list) or not all(isinstance(k, str) for k in order):
+        return {}
+    return config
+
+
 class Appearance:
     def __init__(self,results,legend=None,load=True):
-        config={}
-        if load:
-            try:
-                config=json.loads(QSettings().value(STYLE_KEY,"{}"))
-            except Exception:
-                pass
+        config = _saved_appearance() if load else {}
         self.legend=legend or {}
         self.opt={**DEFAULTS,**config.get("opt",{})}
         self.items={}

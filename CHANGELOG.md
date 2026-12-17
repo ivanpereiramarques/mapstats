@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.1
+
+- Restore the default layout if the saved appearance settings are unreadable or have an invalid structure. Preserve the saved value until the user saves a layout.
+- Use scoped geometry, distance and marker enums and create fields from QMetaType on both QGIS 3.44 and 4.x.
+- Keep the same export filename rules in a named function. Statistical calculations and project storage keys are unchanged.
+
 ## 0.6.0
 
 - Changed the display name from GeoZonal to MapStats. The package directory, QGIS settings, project keys and boxplot icon are unchanged.

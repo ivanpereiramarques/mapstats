@@ -33,6 +33,21 @@ def verify(settings):
     print("Default English, menu, persistence, Portuguese and English OK")
 
 
+def verify_appearance(settings):
+    from geo_zonal.style import Appearance, DEFAULTS, STYLE_KEY
+    with patch("geo_zonal.style.QSettings", return_value=settings):
+        for raw in ("{", "null", "[]", '{"opt":true}', '{"items":{"x":null}}', '{"order":[[]]}'):
+            settings.setValue(STYLE_KEY, raw)
+            assert Appearance({}).opt == DEFAULTS
+            assert settings.value(STYLE_KEY) == raw
+        good = Appearance({}, load=False)
+        good.opt["columns"] = 7
+        good.remember()
+        assert Appearance({}).opt["columns"] == 7
+        assert Appearance({}, load=False).opt == DEFAULTS
+    print("Malformed layout fallback and valid preference round-trip OK")
+
+
 if __name__ == "__main__":
     with TemporaryDirectory() as tmp:
         QgsApplication.setPrefixPath(os.environ["QGIS_PREFIX_PATH"], True)
@@ -41,5 +56,6 @@ if __name__ == "__main__":
         prefs = QSettings(str(Path(tmp)/"test.ini"), QSettings.Format.IniFormat)
         with patch("qgis.PyQt.QtCore.QSettings", return_value=prefs):
             verify(prefs)
+            verify_appearance(prefs)
         del prefs
         app.exitQgis()

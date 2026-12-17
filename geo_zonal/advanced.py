@@ -4,7 +4,7 @@ import numpy as np
 from qgis.PyQt.QtCore import QSignalBlocker
 from qgis.PyQt.QtGui import QColor
 from qgis.PyQt.QtWidgets import QLabel,QSpinBox,QDoubleSpinBox,QWidget,QVBoxLayout
-from qgis.core import QgsWkbTypes
+from qgis.core import Qgis
 from qgis.gui import QgsRubberBand
 from .search_panel import picker
 from .widgets import row
@@ -231,7 +231,7 @@ class Advanced:
         if not data or data["mode"]!=6 or not 0<=j<len(data["segments"]):
             return
         self.clear_highlight()
-        self.highlight=QgsRubberBand(self.iface.mapCanvas(),QgsWkbTypes.LineGeometry)
+        self.highlight=QgsRubberBand(self.iface.mapCanvas(),Qgis.GeometryType.Line)
         self.highlight.setColor(QColor("#ef850a"))
         self.highlight.setWidth(5)
         self.highlight.setToGeometry(geometry(data["segments"][j]),data["metric"])

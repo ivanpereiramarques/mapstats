@@ -92,7 +92,7 @@ def workbook(path,samples,description,style=None,selected=0,plots=True):
     sheet(_t("Summary"),SUMMARY,(summary(s) for s in samples))
     sheet(_t("Extremes"),EXTREMES,extremes(samples))
     sheet(_t("Review"),READINGS,readings(samples,True))
-    sheet(_t("Method"),["MapStats 0.6.0",_t("Criterion")],[
+    sheet(_t("Method"),["MapStats 0.6.1",_t("Criterion")],[
         (_t("Analysis"),description),
         ("N", _t("Each valid point or cell center has weight 1. N counts readings, which may be spatially dependent.")),
         (_t("Areas"), _t("Polygons in the same unit are merged before sampling. A point on a shared boundary can contribute to both areas.")),

@@ -1,4 +1,4 @@
-# MapStats 0.6.0
+# MapStats 0.6.1
 
 **Zonal statistics, boxplots and exploratory data analysis for QGIS**
 
@@ -8,7 +8,7 @@ Start with a polygon, a map unit or a temporary sketch. Compare measured values 
 
 ## Install and choose a language
 
-In QGIS, open **Plugins → Manage and Install Plugins → Install from ZIP**. Choose the installer named **MapStats-0.6.0.zip**. Open MapStats from Plugins or the three-boxplot toolbar icon.
+In QGIS, open **Plugins → Manage and Install Plugins → Install from ZIP**. Choose the installer named **MapStats-0.6.1.zip**. Open MapStats from Plugins or the three-boxplot toolbar icon.
 
 The plugin starts in English. To switch to Brazilian Portuguese, use **Project → Language → Português (Brasil)** in the panel and restart QGIS. To switch back, use **Projeto → Idioma → English**. This preference belongs to the plugin in the current profile. QGIS menus, system file dialogs, layer names, field values and saved entry names keep their own language.
 
@@ -28,7 +28,7 @@ Installing MapStats updates GeoZonal in the same plugin directory. Existing sett
 
 ## Reproduce the synthetic example
 
-Open **MapStats_Example_0.6.0.qgz** with MapStats enabled. The project embeds three polygons and 3,000 synthetic readings on a 100 m grid. The coordinates and measurements are fictional. **Project → Restore from project** lists seven named examples. Start with **01 · Which unit should I investigate?**, then **02 · Two groups in granite**.
+Open **MapStats_Example_0.6.1.qgz** with MapStats enabled. The project embeds three polygons and 3,000 synthetic readings on a 100 m grid. The coordinates and measurements are fictional. **Project → Restore from project** lists seven named examples. Start with **01 · Which unit should I investigate?**, then **02 · Two groups in granite**.
 
 To reproduce the analysis manually, follow these steps.
 
@@ -39,7 +39,7 @@ To reproduce the analysis manually, follow these steps.
 5. Open **Boundaries**. Choose Granite and Edge, 100 m width, five bands per side, 500 m segments and a minimum of one observation. The full perimeter gives 23 segments. Selecting Gneiss gives 12 and Quartzite gives 11.
 6. Select a heatmap column and switch to **Cross section** to review that segment. The synthetic signal rises on both sides of part of the boundary. This can produce a strong near-edge response even when the difference between sides is small. **Create lines** makes a temporary result layer.
 
-The companion **MapStats_Report_0.6.0.html** contains seven analyses and opens offline.
+The companion **MapStats_Report_0.6.1.html** contains seven analyses and opens offline.
 
 ## Read the statistics and review outliers
 
