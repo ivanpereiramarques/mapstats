@@ -1,5 +1,7 @@
 # MapStats
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25317502.svg)](https://doi.org/10.5281/zenodo.25317502)
+
 **Zonal statistics, boxplots and exploratory data analysis in QGIS**
 
 Compare raster bands and point attributes inside polygons. Click an outlier to locate it on the map, check whether a mapped area contains distinct groups, or examine how values change across a boundary.
@@ -33,6 +35,8 @@ English is the default. To switch, open **Project → Language → Português (B
 
 ## Cite and reuse
 
-Ivan Pereira Marques. *MapStats*, version 0.6.0. Software for QGIS. See [CITATION.cff](CITATION.cff).
+Pereira Marques, I. (2026). *MapStats* (Version v0.6.0) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25317503](https://doi.org/10.5281/zenodo.25317503)
+
+Use the version DOI above to cite this release. To refer to the project across all versions, use [10.5281/zenodo.25317502](https://doi.org/10.5281/zenodo.25317502). Citation metadata is available in [CITATION.cff](CITATION.cff).
 
 Copyright © 2026 Ivan Pereira Marques. Licensed under the GNU General Public License, version 3 only ([GPL-3.0-only](LICENSE)).
