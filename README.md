@@ -35,6 +35,8 @@ English is the default. To switch, open **Project → Language → Português (B
 
 ## Cite and reuse
 
-Use the [MapStats project DOI](https://doi.org/10.5281/zenodo.25317502) to cite the software across versions. See [CITATION.cff](CITATION.cff) for the current version and [Zenodo](https://doi.org/10.5281/zenodo.25317503) for version 0.6.0.
+Pereira Marques, I. (2026). *MapStats* (Version v0.6.1) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25317945](https://doi.org/10.5281/zenodo.25317945)
+
+Use the version DOI above to cite this release. To refer to the project across all versions, use [10.5281/zenodo.25317502](https://doi.org/10.5281/zenodo.25317502). See [CITATION.cff](CITATION.cff) for citation metadata or [Zenodo](https://doi.org/10.5281/zenodo.25317503) for version 0.6.0.
 
 Copyright © 2026 Ivan Pereira Marques. Licensed under the GNU General Public License, version 3 only ([GPL-3.0-only](LICENSE)).
