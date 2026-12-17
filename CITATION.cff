@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use MapStats in your research, please cite the version you used."
+title: "MapStats"
+type: software
+authors:
+  - family-names: "Pereira Marques"
+    given-names: "Ivan"
+    orcid: "https://orcid.org/0000-0001-7817-3831"
+version: "0.6.0"
+license: GPL-3.0-only
+abstract: >-
+  MapStats is a QGIS plugin for exploring the distribution of raster and
+  point data within polygons. It connects boxplots to map locations,
+  compares area profiles, identifies potential groups within a zone,
+  and measures how values change along and across boundaries.
+keywords:
+  - QGIS
+  - zonal statistics
+  - boxplots
+  - spatial data analysis
+  - clustering
